@@ -1,0 +1,124 @@
+[gd_scene load_steps=10 format=3 uid="uid://cutj6ynlijmlm"]
+
+[ext_resource type="FontFile" uid="uid://doxxx81e7ps77" path="res://fonts/opcoes.ttf" id="1_rf3ji"]
+[ext_resource type="Script" uid="uid://dkgaug4wauotg" path="res://voltar_menu.gd" id="2_harbg"]
+[ext_resource type="Script" uid="uid://c5amd7hq5yhg8" path="res://camada_mar.gd" id="3_6d0ej"]
+[ext_resource type="SpriteFrames" uid="uid://bmmt3vxa77rtu" path="res://Assets/waves.tres" id="4_0lju6"]
+[ext_resource type="Script" uid="uid://b7yy7oxarpomk" path="res://camada_ceu.gd" id="5_thwgy"]
+[ext_resource type="Texture2D" uid="uid://8t7pq7u6kelo" path="res://Assets/ceu2.jpg" id="6_1p1si"]
+[ext_resource type="SpriteFrames" uid="uid://cic7frr1t5bwp" path="res://Assets/idle.tres" id="8_3e4ob"]
+[ext_resource type="Script" uid="uid://cibr8k5a2c8us" path="res://playerinit.gd" id="9_ht1iu"]
+[ext_resource type="FontFile" uid="uid://cl362udabuthy" path="res://fonts/Richis Stiller.ttf" id="10_4hnxj"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sobre" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Sobre"]
+light_mask = 3
+visibility_layer = 7
+z_index = 2
+layout_mode = 0
+offset_left = 647.0
+offset_top = 581.0
+offset_right = 843.0
+offset_bottom = 616.0
+theme_override_colors/font_hover_color = Color(0, 1, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_rf3ji")
+theme_override_font_sizes/font_size = 30
+text = "<Voltar"
+flat = true
+script = ExtResource("2_harbg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Sobre"]
+
+[node name="PanelContainer" type="PanelContainer" parent="Sobre/CanvasLayer"]
+layout_direction = 1
+offset_left = 116.0
+offset_top = 195.0
+offset_right = 1065.0
+offset_bottom = 580.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Sobre/CanvasLayer"]
+anchors_preset = -1
+anchor_bottom = 0.031
+offset_left = 148.0
+offset_top = 204.0
+offset_right = 1040.0
+offset_bottom = 552.912
+theme_override_constants/line_separation = 3
+theme_override_fonts/normal_font = ExtResource("1_rf3ji")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "🎮 COMO JOGAR:
+_________________________________
+
+setas direcionais ou A e D -  mover o personagem.
+
+W ou seta pra cima - pular obstáculos.
+
+Space  ou Toque na tela → interagir / avançar.
+
+Esc → voltar ao menu.
+
+⭐ Complete as missões, aprenda curiosidades e ganhe pontos de preservação!"
+shortcut_keys_enabled = false
+vertical_alignment = 1
+justification_flags = 0
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Mar" type="Parallax2D" parent="Background"]
+script = ExtResource("3_6d0ej")
+
+[node name="Mar1" type="AnimatedSprite2D" parent="Background/Mar"]
+z_index = 1
+position = Vector2(782, 479)
+scale = Vector2(3.362, 1.43644)
+sprite_frames = ExtResource("4_0lju6")
+
+[node name="CamadaCeu" type="Node2D" parent="Background"]
+light_mask = 1023
+visibility_layer = 1023
+z_as_relative = false
+script = ExtResource("5_thwgy")
+
+[node name="Ceu1" type="Sprite2D" parent="Background/CamadaCeu"]
+position = Vector2(8175, 219)
+scale = Vector2(0.700819, 0.459062)
+texture = ExtResource("6_1p1si")
+
+[node name="Ceu2" type="Sprite2D" parent="Background/CamadaCeu"]
+position = Vector2(24880, 222)
+scale = Vector2(0.700819, 0.459062)
+texture = ExtResource("6_1p1si")
+flip_h = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background"]
+z_index = 2
+position = Vector2(216, 396)
+scale = Vector2(0.725, 0.666667)
+sprite_frames = ExtResource("8_3e4ob")
+animation = &"Idle"
+script = ExtResource("9_ht1iu")
+
+[node name="TitleGame" type="RichTextLabel" parent="."]
+z_index = 8
+offset_left = 198.0
+offset_top = 81.0
+offset_right = 1204.0
+offset_bottom = 206.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_4hnxj")
+theme_override_font_sizes/normal_font_size = 101
+bbcode_enabled = true
+text = "Guardião do Delta"

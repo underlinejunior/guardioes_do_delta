@@ -1,0 +1,128 @@
+[gd_scene load_steps=11 format=3 uid="uid://dreekcn2uwvnx"]
+
+[ext_resource type="Script" uid="uid://dkgaug4wauotg" path="res://voltar_menu.gd" id="2_415ry"]
+[ext_resource type="FontFile" uid="uid://doxxx81e7ps77" path="res://fonts/opcoes.ttf" id="2_ftxdo"]
+[ext_resource type="FontFile" uid="uid://dv0tju13uoopf" path="res://fonts/text.otf" id="4_j6hje"]
+[ext_resource type="SpriteFrames" uid="uid://bmmt3vxa77rtu" path="res://Assets/waves.tres" id="4_jo1k7"]
+[ext_resource type="Script" uid="uid://c5amd7hq5yhg8" path="res://camada_mar.gd" id="4_xxv5x"]
+[ext_resource type="Script" uid="uid://b7yy7oxarpomk" path="res://camada_ceu.gd" id="5_j6hje"]
+[ext_resource type="Texture2D" uid="uid://8t7pq7u6kelo" path="res://Assets/ceu2.jpg" id="6_qidgg"]
+[ext_resource type="SpriteFrames" uid="uid://cic7frr1t5bwp" path="res://Assets/idle.tres" id="8_dnsiv"]
+[ext_resource type="Script" uid="uid://cibr8k5a2c8us" path="res://playerinit.gd" id="9_m350u"]
+[ext_resource type="FontFile" uid="uid://cl362udabuthy" path="res://fonts/Richis Stiller.ttf" id="10_ocqau"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sobre" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Sobre"]
+light_mask = 3
+visibility_layer = 7
+z_index = 2
+layout_mode = 0
+offset_left = 647.0
+offset_top = 581.0
+offset_right = 843.0
+offset_bottom = 616.0
+theme_override_colors/font_hover_color = Color(0, 1, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_ftxdo")
+theme_override_font_sizes/font_size = 30
+text = "<Voltar"
+flat = true
+script = ExtResource("2_415ry")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Sobre"]
+
+[node name="PanelContainer" type="PanelContainer" parent="Sobre/CanvasLayer"]
+layout_direction = 1
+offset_left = 308.0
+offset_top = 195.0
+offset_right = 846.0
+offset_bottom = 568.0
+
+[node name="Label" type="Label" parent="Sobre/CanvasLayer"]
+layout_direction = 1
+offset_left = 307.0
+offset_top = 190.0
+offset_right = 845.0
+offset_bottom = 235.0
+theme_override_fonts/font = ExtResource("4_j6hje")
+theme_override_font_sizes/font_size = 37
+text = "Sobre o jogo..."
+horizontal_alignment = 1
+autowrap_mode = 1
+justification_flags = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Sobre/CanvasLayer"]
+anchors_preset = -1
+anchor_bottom = 0.031
+offset_left = 338.0
+offset_top = 262.0
+offset_right = 818.0
+offset_bottom = 511.912
+theme_override_constants/line_separation = 3
+theme_override_fonts/normal_font = ExtResource("2_ftxdo")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "\"Guardião do Delta é um jogo educativo que convida você a proteger as tartarugas marinhas do litoral piauiense. Aprenda jogando, descubra curiosidades sobre a natureza e torne-se um verdadeiro guardião da vida no Delta.\""
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 0
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Mar" type="Parallax2D" parent="Background"]
+script = ExtResource("4_xxv5x")
+
+[node name="Mar1" type="AnimatedSprite2D" parent="Background/Mar"]
+z_index = 1
+position = Vector2(782, 479)
+scale = Vector2(3.362, 1.43644)
+sprite_frames = ExtResource("4_jo1k7")
+
+[node name="CamadaCeu" type="Node2D" parent="Background"]
+light_mask = 1023
+visibility_layer = 1023
+z_as_relative = false
+script = ExtResource("5_j6hje")
+
+[node name="Ceu1" type="Sprite2D" parent="Background/CamadaCeu"]
+position = Vector2(8244, 221)
+scale = Vector2(0.700819, 0.459062)
+texture = ExtResource("6_qidgg")
+
+[node name="Ceu2" type="Sprite2D" parent="Background/CamadaCeu"]
+position = Vector2(24880, 222)
+scale = Vector2(0.700819, 0.459062)
+texture = ExtResource("6_qidgg")
+flip_h = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background"]
+z_index = 2
+position = Vector2(216, 396)
+scale = Vector2(0.725, 0.666667)
+sprite_frames = ExtResource("8_dnsiv")
+animation = &"Idle"
+script = ExtResource("9_m350u")
+
+[node name="TitleGame" type="RichTextLabel" parent="."]
+z_index = 8
+offset_left = 198.0
+offset_top = 81.0
+offset_right = 1204.0
+offset_bottom = 206.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_ocqau")
+theme_override_font_sizes/normal_font_size = 101
+bbcode_enabled = true
+text = "Guardião do Delta"
